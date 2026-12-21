@@ -1,6 +1,6 @@
 <div align="center">
 
-🥂 **Toast**
+# 🥂 Toast
 
 Mirrors your second monitor onto the lock screen instead of leaving it black.
 
