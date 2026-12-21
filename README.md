@@ -2,16 +2,6 @@
 
 # 🥂 Toast
 
-**Lock your PC. Raise both screens.**
-
-Your Windows lock screen on two monitors instead of one.
-
-![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6)
-![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE)
-![License](https://img.shields.io/badge/License-GPL--2.0-green)
-
-</div>
-
 ## Why
 
 Windows shows the lock screen on your main display and leaves the other one black. Toast mirrors your displays just before locking, then extends them again when you sign in and puts your windows back.
