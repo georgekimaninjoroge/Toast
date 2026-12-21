@@ -70,7 +70,3 @@ Run `Uninstall.bat`, then delete `%LOCALAPPDATA%\Toast`.
 ## Troubleshooting
 
 Log: `%LOCALAPPDATA%\Toast\toast.log`.
-
-## License
-
-[GPL-2.0](LICENSE)
