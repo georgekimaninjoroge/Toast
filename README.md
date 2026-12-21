@@ -14,6 +14,8 @@ Mirrors your second monitor onto the lock screen instead of leaving it black.
 
 Windows locks only your main display and leaves the rest black. Toast mirrors your displays before locking, then extends them again and restores your windows on sign-in.
 
+![Toast demo](toast-preview.jpg)
+
 ## Features
 
 - One hotkey: `Ctrl` + `Alt` + `L`
