@@ -2,9 +2,7 @@
 
 # 🥂 Toast
 
-**Lock your PC. Raise both screens.**
-
-Your Windows lock screen on two monitors instead of one.
+Mirrors your second monitor onto the lock screen instead of leaving it black.
 
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6)
 ![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE)
@@ -14,7 +12,7 @@ Your Windows lock screen on two monitors instead of one.
 
 ## Why
 
-Windows shows the lock screen on your main display and leaves the other one black. Toast mirrors your displays just before locking, then extends them again when you sign in and puts your windows back.
+Windows locks only your main display and leaves the rest black. Toast mirrors your displays before locking, then extends them again and restores your windows on sign-in.
 
 ## Features
 
@@ -35,52 +33,41 @@ Windows shows the lock screen on your main display and leaves the other one blac
 | File | What it does |
 | --- | --- |
 | `Install.bat` | Runs `Toast.ps1 install` |
-| `Test.bat` | Runs `Toast.ps1 test`: mirrors for about 10 seconds, then switches back. Does not lock |
+| `Test.bat` | Runs `Toast.ps1 test`: mirrors ~10s, switches back. Doesn't lock |
 | `Uninstall.bat` | Runs `Toast.ps1 uninstall` |
 | `Toast.ps1` | All the logic |
 
 ## How it works
 
-1. `Ctrl` + `Alt` + `L` saves your window positions, mirrors the displays, then locks the PC.
-2. When you sign in, a scheduled task extends the displays and moves your windows back.
+1. `Ctrl` + `Alt` + `L` saves window positions, mirrors displays, locks.
+2. On sign-in, a scheduled task extends displays and moves windows back.
 
 ## What it changes on your PC
 
-- Creates two scheduled tasks, `Toast - Lock` and `Toast - Unlock`. They run as you, without admin rights. Unlock also runs at sign-in.
+- Creates two scheduled tasks, `Toast - Lock` and `Toast - Unlock`, running as you (no admin). Unlock also runs at sign-in.
 - Removes older Wintermelon tasks.
-- Adds a `Lock all screens` desktop shortcut with the hotkey.
-- Creates `%LOCALAPPDATA%\Toast`, holding a copy of the script, `wm.dll` (compiled on your PC from the code in the script) and the log.
-- Saves open window titles and positions to `windows.json` in that folder while locked. It is deleted after they are restored.
+- Adds a `Lock all screens` desktop shortcut bound to the hotkey.
+- Creates `%LOCALAPPDATA%\Toast`: a copy of the script, `wm.dll` (compiled locally from the script), and the log.
+- Saves window titles/positions to `windows.json` there while locked — deleted after restore.
 
 ## Is it safe?
 
-Some things here can look suspicious, so this is why they exist:
-
-| You will see | Reason |
+| You'll see | Why |
 | --- | --- |
-| Admin prompt | Used during install and uninstall to manage the scheduled tasks |
-| `-ExecutionPolicy Bypass` | Lets this script run when Windows blocks scripts by default |
-| Hidden window, `conhost --headless` | Stops a console popping up when you lock or sign in |
-| C# code inside the script | Calls Windows functions to switch displays and move windows |
+| Admin prompt | Needed to manage scheduled tasks during install/uninstall |
+| `-ExecutionPolicy Bypass` | Lets the script run under default Windows policy |
+| Hidden window / `conhost --headless` | No console popup on lock or sign-in |
+| C# inside the script | Calls Windows APIs to switch displays and move windows |
 
-The script contains no network code, does not read your password or keystrokes, and collects nothing beyond the window details above. Antivirus tools may still flag scripts that behave this way. Read `Toast.ps1` before running it: it is plain text.
+No network code, no password/keystroke capture, no data beyond the window details above. Read `Toast.ps1` yourself — it's plain text.
 
 ## Uninstall
 
-Run `Uninstall.bat`. It removes the tasks and shortcut. Delete `%LOCALAPPDATA%\Toast` to remove the rest.
-
-## Limitations
-
-- `Win` + `L` and automatic locking do not mirror.
-- Screens blink briefly while switching.
+Run `Uninstall.bat`, then delete `%LOCALAPPDATA%\Toast`.
 
 ## Troubleshooting
 
-The log is at `%LOCALAPPDATA%\Toast\toast.log`.
-
-## Credits
-
-Inspired by [Wintermelon](https://github.com/arun-goud/Wintermelon) by Arun Goud.
+Log: `%LOCALAPPDATA%\Toast\toast.log`.
 
 ## License
 
