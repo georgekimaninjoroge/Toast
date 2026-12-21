@@ -5,7 +5,7 @@
 ## Why
 
 Windows shows the lock screen on your main display and leaves the other one black. Toast mirrors your displays just before locking, then extends them again when you sign in and puts your windows back.
-
+</div>
 ## Features
 
 - One hotkey: `Ctrl` + `Alt` + `L`
