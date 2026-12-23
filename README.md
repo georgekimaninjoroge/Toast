@@ -66,3 +66,6 @@ Run `Uninstall.bat`, then delete `%LOCALAPPDATA%\Toast`.
 ## Troubleshooting
 
 Log: `%LOCALAPPDATA%\Toast\toast.log`.
+## Credits
+
+Inspired by [Wintermelon](https://github.com/ilovefreesw/Wintermelon). Toast does the same job in PowerShell: 18 KB. Nothing to build. Nothing running in the background.
